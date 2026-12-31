@@ -1,0 +1,7 @@
+id,item,quantity,source_class,status,notes
+B001,Nominal 4 mm / 550 paracord,TBD,existing or commodity,reference input,Measure actual sample and stiffness
+B002,Printed loop-retention fixture,TBD,printed,candidate,No geometry approved
+B003,Large smooth hook or latch needle,TBD,printed or commodity,candidate,Select only after bight clearance test
+B004,Cord guide / stripper,TBD,printed,candidate,Edges must be smooth and radiused
+B005,Hand crank and mechanism,TBD,printed and commodity,deferred,Only after M1 loop operation
+B006,Axle / fasteners / bearings,TBD,commodity,deferred,Do not purchase before interfaces are known

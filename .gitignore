@@ -1,0 +1,9 @@
+# Generated files, local environment and slicer output
+/build/
+/out/
+*.stl
+*.3mf
+*.gcode
+__pycache__/
+.DS_Store
+.env
