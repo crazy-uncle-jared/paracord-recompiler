@@ -1,0 +1,23 @@
+{
+  "project": "paracord-recompiler",
+  "maturity": "L0",
+  "concept": {
+    "status": "pending",
+    "revision": null,
+    "evidence": null
+  },
+  "cad": {
+    "status": "pending",
+    "revision": null,
+    "evidence": null
+  },
+  "printing": {
+    "status": "pending",
+    "revision": null,
+    "evidence": null
+  },
+  "student_use": {
+    "status": "pending",
+    "evidence": null
+  }
+}
