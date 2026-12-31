@@ -1,0 +1,40 @@
+name: Engineering checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate-and-export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check approval record and manifest
+        run: python3 scripts/check_gate.py
+      - name: Check whether CAD exports are registered
+        id: cad
+        shell: bash
+        run: |
+          if [ "$(python3 -c 'import csv; print(sum(1 for _ in csv.DictReader(open("cad/exports.tsv"), delimiter=chr(9))))')" -gt 0 ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install OpenSCAD and virtual display
+        if: steps.cad.outputs.enabled == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openscad xvfb xauth
+          openscad --version
+      - name: Export registered parts and previews
+        if: steps.cad.outputs.enabled == 'true'
+        run: xvfb-run -a python3 scripts/export_cad.py
+      - name: Upload CAD evidence
+        if: steps.cad.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cad-evidence
+          path: out/
+          if-no-files-found: error
