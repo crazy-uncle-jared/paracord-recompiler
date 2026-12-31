@@ -1,0 +1,2 @@
+# Kinematic validation — pending concept selection
+After owner selection, create a phase diagram and parameterized 2D kinematic model. Study crank phase, hook displacement, swept clearances, keeper/stripper actuation, captured bight retention and release, and reset. Record geometry and inputs; verify limiting positions and every transition. Rigid kinematics do not prove flexible cord behavior. Measure sample cord and validate with a minimal physical fixture after CAD and print approvals. No simulation yet.
